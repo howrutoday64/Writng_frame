@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小學中文寫作博學寶庫 - 互動提升平台</title>
+    <style>
+        :root {
+            --primary-color: #4a90e2;
+            --secondary-color: #f5f7fa;
+            --accent-color: #ff7e5f;
+            --text-color: #333;
+            --card-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            --success-color: #2ecc71;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+        }
+
+        body {
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2c3e50 0%, #4a90e2 100%);
+            color: white;
+            padding: 2.5rem 1rem;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .breadcrumb {
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .breadcrumb span {
+            cursor: pointer;
+            color: var(--primary-color);
+            text-decoration: underline;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .genre-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: var(--card-shadow);
+            border-top: 6px solid transparent;
+        }
+
+        .genre-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+        }
+
+        .genre-card.narrative { border-top-color: #ffadad; }
+        .genre-card.description { border-top-color: #ffd6a5; }
+        .genre-card.lyric { border-top-color: #fdffb6; }
+        .genre-card.expository { border-top-color: #caffbf; }
+        .genre-card.argumentative { border-top-color: #9bf6ff; }
+
+        .genre-card h2 { margin-bottom: 12px; color: #2c3e50; font-size: 1.6rem; }
+        .genre-card p { color: #666; font-size: 1rem; }
+
+        .content-view {
+            display: none;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--card-shadow);
+            animation: slideIn 0.4s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .section-box {
+            margin-bottom: 30px;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 6px solid var(--primary-color);
+            background: #f8fbff;
+        }
+
+        .section-box h3 {
+            margin-bottom: 12px;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .keyword-tag {
+            display: inline-block;
+            background: #e1f0ff;
+            color: #0056b3;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin: 4px;
+            font-size: 0.9rem;
+            border: 1px solid #b3d7ff;
+        }
+
+        .sample-selector {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 15px;
+            margin: 20px 0;
+            background: #f0f2f5;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        select {
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e0;
+            background: white;
+            font-size: 1rem;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .btn-refresh {
+            background-color: var(--success-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-refresh:hover { background-color: #27ae60; }
+
+        .sample-display {
+            margin-top: 25px;
+            padding: 30px;
+            border: 2px dashed #cbd5e0;
+            border-radius: 15px;
+            background: #fffdf9;
+        }
+
+        .sample-display h4 {
+            color: #e67e22;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .sample-text {
+            white-space: pre-line;
+            font-size: 1.1rem;
+            color: #444;
+            text-align: justify;
+        }
+
+        .word-count-badge {
+            display: inline-block;
+            margin-top: 15px;
+            font-size: 0.85rem;
+            color: #888;
+            font-style: italic;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            margin-bottom: 25px;
+            padding: 10px 18px;
+            background: #eee;
+            color: #333;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .back-btn:hover { background: #ddd; }
+
+        @media (max-width: 768px) {
+            .content-view { padding: 20px; }
+            .sample-selector { flex-direction: column; align-items: stretch; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>📚 小學中文寫作博學寶庫</h1>
+    <p>筆下生花，妙語連珠：從小一到小六的寫作進階之路</p>
+</header>
+
+<div class="container">
+    <div id="breadcrumb" class="breadcrumb" style="display:none;">
+        <span onclick="showHome()">首頁</span> &nbsp;&gt;&nbsp; <span id="current-genre-name">文體</span>
+    </div>
+
+    <div id="home-view">
+        <div class="grid-container">
+            <div class="genre-card narrative" onclick="showGenre('narrative')">
+                <h2>記敍文</h2>
+                <p>記人、記事、記情</p>
+            </div>
+            <div class="genre-card description" onclick="showGenre('description')">
+                <h2>描寫文</h2>
+                <p>刻畫景物、狀寫細節</p>
+            </div>
+            <div class="genre-card lyric" onclick="showGenre('lyric')">
+                <h2>抒情文</h2>
+                <p>觸景生情、托物言志</p>
+            </div>
+            <div class="genre-card expository" onclick="showGenre('expository')">
+                <h2>說明文</h2>
+                <p>解說知識、闡明事理</p>
+            </div>
+            <div class="genre-card argumentative" onclick="showGenre('argumentative')">
+                <h2>議論文</h2>
+                <p>確立觀點、嚴謹論證</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="genre-view" class="content-view">
+        <button class="back-btn" onclick="showHome()">← 返回文學殿堂</button>
+        <h2 id="genre-title" style="color: var(--primary-color); margin-bottom: 25px; font-size: 2rem;"></h2>
+        
+        <div class="section-box">
+            <h3>📖 文體定義與特點</h3>
+            <p id="genre-def"></p>
+        </div>
+
+        <div class="section-box">
+            <h3>🔗 常見字眼 (關聯詞)</h3>
+            <div id="genre-keywords"></div>
+        </div>
+
+        <div class="section-box">
+            <h3>📝 構思框架與規律</h3>
+            <p id="genre-format"></p>
+        </div>
+
+        <div class="section-box">
+            <h3>💡 寫作錦囊</h3>
+            <p id="genre-tips"></p>
+        </div>
+
+        <div class="section-box" style="border-left-color: var(--success-color);">
+            <h3>🌟 精選範文閱覽室</h3>
+            <div class="sample-selector">
+                <label>選擇年級：</label>
+                <select id="level-select" onchange="updateSample()">
+                    <option value="p1">小一</option>
+                    <option value="p2">小二</option>
+                    <option value="p3">小三</option>
+                    <option value="p4">小四</option>
+                    <option value="p5">小五</option>
+                    <option value="p6">小六</option>
+                </select>
+
+                <label>難度系數：</label>
+                <select id="diff-select" onchange="updateSample()">
+                    <option value="low">基礎級 (低)</option>
+                    <option value="mid">進階級 (中)</option>
+                    <option value="high">挑戰級 (高)</option>
+                </select>
+
+                <button class="btn-refresh" onclick="updateSample()">
+                    <span>🔄</span> 重新生成文章
+                </button>
+            </div>
+
+            <div id="sample-content" class="sample-display">
+                <h4 id="sample-title">範文標題</h4>
+                <div id="sample-text" class="sample-text">請選擇年級與難度以載入範文。</div>
+                <div id="word-count" class="word-count-badge"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const genreData = {
+        narrative: {
+            title: "記敍文 (記人記事)",
+            def: "透過記敍事件的發展或人物的經歷來表達思想感情。必須具備時間、地點、人物、起因、經過、結果這「六要素」。",
+            keywords: ["首先", "接着", "最後", "起初", "然後", "結果", "不久之後", "自此以後"],
+            format: "常用「順敍」交代過程，或用「倒敍」設置懸念。段落結構一般為：開首交代背景 -> 事情起因 -> 發展經過 (高潮) -> 結尾感想。",
+            tips: "記事要詳略得當，重點情節要細寫；加入心理描寫能令文章更感人。",
+            samples: {
+                p1: {
+                    low: ["到公園玩|今天天氣真好，爸爸帶我到公園玩耍。我們先玩滑梯，再玩鞦韆。公園裡有很多人，大家的臉上都帶著笑容。我玩得滿頭大汗，心裡覺得很快樂，希望下次可以再來玩。"],
+                    mid: ["有趣的勞作課|今天上勞作課，老師教我們剪紙。我先拿出一張紅色的紙，再用剪刀小心地剪出一個心形。雖然我的手有點抖，但最後成品很漂亮。老師誇獎我很專心，我聽了心裡甜滋滋的。"],
+                    high: ["我學會了拍球|以前我不會拍球，球總是亂跳。今天下午，我在樓下跟哥哥練習。哥哥教我要用手掌心輕輕拍。練習了很久，我終於能連續拍十次了！雖然很累，但我學會了堅持，真開心。"]
+                },
+                p2: {
+                    low: ["我的生日驚喜|今天是我的八歲生日。放學回家後，客廳的燈突然亮了，爸爸媽媽拿出了一個大蛋糕，還唱起生日歌。我驚訝地張大了嘴巴，然後許了一個願。全家人一起吃蛋糕，家裡充滿了溫暖和歡笑，這是我最難忘的一天。"],
+                    mid: ["幫媽媽做家務|星期六，我見媽媽很辛苦，便主動幫忙掃地。我先搬開椅子，再用掃帚把灰塵掃走。雖然額頭流汗了，但看到地板變得亮晶晶的，我很有成就感。媽媽讚我是個懂事的好孩子，我心裡比吃糖還要甜。"],
+                    high: ["一次遲到的教訓|今天早上，我因為昨晚太遲睡覺而睡過頭了。我匆匆忙忙趕到學校，結果還是遲到了。看著老師嚴肅的神情，我羞愧地低下了頭。這件事教訓我，一定要養成早睡早起的好習慣，不能再讓時間白白溜走，做個守時的小學生。"]
+                },
+                p3: {
+                    low: ["難忘的小息時光|每當小息鐘聲響起，校園便沸騰起來。我和好朋友飛奔到操場玩捉迷藏。我們躲在樹蔭下，屏住呼吸，深怕被發現。雖然時間很短暫，但那份純真玩樂的喜悅卻填滿了我的心房。"],
+                    mid: ["一次比賽的經歷|上週，我參加了校內的朗誦比賽。站在台上時，我的雙手微微發抖，心跳聲像敲鼓一樣。我深呼吸一口氣，把課文朗誦出來。雖然最後只得了優異獎，但這份勇氣讓我明白，參與的過程比結果更重要。"],
+                    high: ["在圖書館的發現|午後，我獨自走進圖書館。在一個不起眼的書架角，我發現了一本厚厚的科普書。書中奇妙的昆蟲世界讓我著迷，我彷彿縮小了，在樹葉間穿行。這次經歷讓我懂得，閱讀能帶領我們跨越現實，探索無限的奇妙世界。"]
+                },
+                p4: {
+                    low: ["海邊的一天|週末，全家去海邊郊遊。湛藍的海水捲起陣陣白浪，拍打著金色的沙灘。我忙著堆沙堡，爸爸則在旁邊拍照。夕陽西下，海面泛起波光，我們依依不捨地離開，那美好的景色深深印在我的腦海中。"],
+                    mid: ["這件事讓我感到慚愧|今天在操場，我不小心撞倒了一位低年級的同學，卻因為急著去排隊而沒道歉。回家後，這件事一直浮現在眼前。我感到非常慚愧，明白到禮貌不分大小，明天我一定要找機會跟那位同學說聲對不起，挽回我的過錯。"],
+                    high: ["爺爺的老木盒|爺爺的書桌上有一個被磨得發亮的木盒。今天，爺爺打開它，跟我分享裡面的舊照片。每一張照片背後都有一個精彩的故事，那是爺爺年輕時奮鬥的足跡。我看著這些珍藏，感受到了歲月的沉澱，也懂得了珍惜現在所擁有的幸福生活。"]
+                },
+                p5: {
+                    low: ["一次失敗的科學實驗|今天，我滿懷信心地嘗試製作肥皂水火箭，結果試了三次都沒能升空。看著滿地的碎片，我感到一陣沮喪。但老師鼓勵我，失敗是成功之母。我冷靜下來重新檢查步驟，這才發現是比例出錯。這次經歷讓我學會了嚴謹和耐心。"],
+                    mid: ["雨中的情誼|放學時，天空突然下起傾盆大雨，沒帶傘的我正發愁。這時，一位不太相熟的同學主動把傘分我一半。我們並肩走在雨中，雨水打在傘面上發出滴答聲，但我心裡卻覺得格外溫暖。這份雨中的情誼，拉近了彼此的距離，讓我知道朋友間的扶持是多麼珍貴。"],
+                    high: ["歲月裡的紅豆糕|外祖母親手做的紅豆糕，甜而不膩，帶著淡淡的木柴香氣。每當逢年過節，全家人圍在一起品嚐這份滋味，那就是我心中「家」的味道。這不僅是一道點心，更是家族親情的傳承。即使物換星移，這份蘊含在紅豆糕裡的關愛，永遠是我心靈深處最堅實的依靠與慰藉。"]
+                },
+                p6: {
+                    low: ["小學畢業的感懷|六年的光陰轉瞬即逝，我們即將離開這座熟悉的校園。操場上的歡呼聲、課室裡的讀書聲，彷彿還在耳邊迴盪。面對未來的挑戰，我心中既有期待也有不捨。這六年不僅帶給我知識，更讓我收穫了真摯的友誼。畢業不是終點，而是另一個輝煌篇章的起點。"],
+                    mid: ["一次難忘的義工體驗|昨天，我跟隨社工去探訪獨居老人。起初，我有些拘謹，不知道該說些什麼。但當我看到老奶奶接過物資時露出的慈祥笑容，那份隔閡消失了。我們聊天、玩遊戲，讓安靜的屋子充滿了生氣。這次體驗讓我深刻領會到「助人為快樂之本」的真諦，也學會了感恩。"],
+                    high: ["站在成長的分水嶺上|即將步入中學，我感到自己站在一個重要的分水嶺上。回顧過去，那些成功與失敗、歡笑與淚水，都化作了成長的養分。未來的路或許充滿荊棘，但我已學會了如何面對風雨。我會帶著母校老師的叮嚀與同窗的祝福，勇往直前。成長，就是不斷地告別舊的我，去遇見那個更強大、更成熟的自己。"]
+                }
+            }
+        },
+        description: {
+            title: "描寫文 (狀物寫景)",
+            def: "描繪人物的外貌、行動，或景物的形狀、顏色、神態，務求生動形象，讓讀者有親臨其境之感。",
+            keywords: ["像...一樣", "彷彿", "遠看", "近看", "有的...有的...", "不僅...而且..."],
+            format: "寫景可按空間順序（定點觀察、移步換景）；寫人可從外貌、動作、心理切入；寫物則按形狀、顏色、用途展開。",
+            tips: "善用五感描寫（聽、視、嗅、味、觸覺），多用比喻和擬人修辭法。",
+            samples: {
+                p1: { low: ["可愛的小狗|我有一隻小狗。它的毛白白的，像雪球。它的小鼻子黑黑的，眼睛亮亮的。它跑起來很快，尾巴搖來搖去。我非常喜歡它，它是我的好朋友。"], mid: ["花園裡的花|春天到了，花園裡開滿了花。有紅色的玫瑰，有黃色的向日葵，還有紫色的小花。蝴蝶在花叢中飛舞，蜜蜂忙著採蜜。這裡真像一幅美麗的畫。"], high: ["我的文具盒|我的文具盒是藍色的。上面印著可愛的宇航員。打開它，裡面有鉛筆弟弟、橡皮擦姐姐和尺子哥哥。它們每天都陪我上學，幫我寫字。我是它們的小主人。"] },
+                p2: { low: ["冬天的早晨|冬天的早晨很冷。窗戶上有一層薄薄的水汽。樹上的葉子都掉光了，只剩下乾枯的樹枝。人們都穿上了厚厚的衣服，圍著圍巾。雖然很冷，但空氣很清新。"], mid: ["夏天的雷雨|天空突然變黑了，烏雲像厚厚的被子。閃電劃過天空，雷聲轟隆隆響。大雨嘩啦啦地下了起來，路上的行人紛紛跑去躲雨。不久後雨停了，彩虹出來了。"], high: ["我的好朋友小明|小明長得高高的，有一對大大的耳朵。他笑起來會露出兩顆門牙，眼睛瞇成一條線。他走路很快，總像在跑步一樣。他不但愛笑，還很喜歡幫助別人。"] },
+                p3: { low: ["秋天的樹林|秋天，樹林穿上了橘紅色的衣裳。楓葉變紅了，像一團團燃燒的火焰。風一吹，葉子輕輕飄落，像蝴蝶在跳舞。地上鋪滿了落葉，走上去發出沙沙的響聲。"], mid: ["熱鬧的街市|街市裡人山人海，叫賣聲此起彼落。攤位上擺滿了鮮紅的蘋果、嫩綠的蔬菜。魚缸裡的魚兒活蹦亂跳。到處都充滿了生氣，這就是城市裡最熱鬧的煙火氣。"], high: ["雨後的小徑|大雨過後，小徑變得格外寧靜。草葉上掛著晶瑩的露珠，像一顆顆珍珠。空氣中彌漫著淡淡的泥土清香。遠處的山巒被雲霧繚繞，顯得朦朧而神祕，美極了。"] },
+                p4: { low: ["公園的荷花池|夏日，荷花池裡熱鬧非凡。碧綠的荷葉像一把把大傘，托著粉紅色的荷花。有的荷花才展開兩三片花瓣，有的已經盛開了，露出嫩黃色的小蓮蓬，姿態萬千。"], mid: ["冬日的老槐樹|校門口有一棵老槐樹。它的樹幹粗壯，表皮粗糙得像老人的手。冬天，它的葉子落盡了，卻依然挺拔地站在那裡，像一位堅毅的守護者，看守著我們的校園。"], high: ["夕陽下的海邊|傍晚，太陽緩緩沉向海平線。天空被染成了橘紅色和紫色。波浪輕輕拍打著礁石，濺起銀色的浪花。海鷗在晚霞中翱翔，那場景美得令人屏息，彷彿時間都在這一刻凝固了。"] },
+                p5: { low: ["校園的清晨|當第一縷陽光灑向校園，教學樓披上了金色的紗衣。花壇裡的鮮花還帶著晨露，散發出陣陣幽香。同學們陸續走進學校，朗朗的讀書聲打破了寧靜，校園充滿了朝氣。"], mid: ["我的嚴師|王老師戴著一副黑框眼鏡，目光深邃而嚴厲。當他站在講台上，教室裡立刻鴉雀無聲。他講課時條理清晰，每個重點都講得入木三分。雖然他很嚴謹，但我能感受到他對教學的熱誠。"], high: ["古鎮的小橋流水|踏上青石板路，兩旁是白牆黑瓦的古建築。一條清澈的小溪繞村而過，溪上橫跨著幾座斑駁的石拱橋。水面上倒映著紅燈籠的影子，偶爾有小船划過，盪起層層漣漪，展現出一派寧靜的水鄉風情。"] },
+                p6: { low: ["繁華的鬧市夜晚|夜幕降臨，城市穿上了燦爛的霓虹衣裳。街道上車水馬龍，車燈匯聚成一條流動的河。商店的櫥窗閃爍著耀眼的光芒，各種廣告牌爭奇鬥艷。這不夜城的景象，展現了現代都市的無限活力。"], mid: ["風雪中的清潔工|狂風夾著雪花肆虐，街上行人稀少。一位身穿橘色背心的清潔工，正頂著風雪彎腰清掃。他的臉被凍得通紅，手結了繭。正是這群在嚴酷環境下默默耕耘的人，守護著城市的潔淨，令人肅然起敬。"], high: ["深山古剎的鐘聲|沿著崎嶇的山路拾級而上，遠處傳來悠揚的鐘聲，迴盪在空谷之中。古剎掩映在翠綠的松柏間，青煙繚繞。這裡沒有市井的喧囂，只有風吹過林間的簌簌聲和鳥鳴。站在這裡，心靈彷彿得到洗滌，回歸了最純粹的平靜。"] }
+            }
+        },
+        lyric: { title: "抒情文", def: "以抒發個人情感為核心。可分為「直抒胸臆」或「借景/托物抒情」。", keywords: ["難過", "興奮", "無奈", "思念", "感慨", "令我深受感動"], format: "開頭營造氣氛 -> 描寫引發情感的人事物 -> 深層抒發感想 -> 總結昇華情感。", tips: "避免空洞的詞彙，嘗試用具體的畫面來呈現抽象的情緒。", samples: {
+            p1: { low: ["我愛爸爸|爸爸每天工作很辛苦。晚上他會陪我讀書，講故事給我聽。我覺得很安全，很幸福。我長大後要好好照顧爸爸，因為我非常愛他。"], mid: ["我的好老師|林老師對我們很好。當我不懂時，她會耐心地教我。她笑起來很溫暖。我覺得能在她的班級讀書很幸運。謝謝林老師，您辛苦了！"], high: ["快樂的星期天|每到星期天，全家人都會聚在一起吃飯。奶奶會煮我最愛吃的魚。我看著大家的笑臉，心裡覺得暖烘烘的。這就是最簡單的快樂，我希望每個星期天都這樣。"] }
+        }},
+        expository: { title: "說明文", def: "解說事物、闡明事理。目標是讓讀者明白某項知識或方法。", keywords: ["例如", "首先...接著...", "總括而言", "主要特徵是", "換句話說"], format: "總分總：首段引出對象 -> 中間分項說明 (特徵、構造、用途等) -> 結尾總結。", tips: "語言要準確、客觀，避免主觀情感色彩。可用舉例子、作比較等方法。", samples: {
+            p1: { low: ["可愛的小兔|小兔是一種溫順的動物。它長著長長的耳朵和紅色的眼睛。它最喜歡吃紅蘿蔔和青草。小兔跳起來很快。我們要愛護小兔。"], mid: ["如何洗手|洗手可以保持健康。我們先弄濕手，抹上肥皂。接著揉搓指縫和手心。最後用清水沖乾淨，再用乾毛巾擦乾。天天洗手，細菌遠離我。"], high: ["神奇的蜜蜂|蜜蜂是勤勞的昆蟲。它們住在蜂巢裡。蜜蜂會飛到花叢中採花蜜，然後把它變成甜甜的蜂蜜。蜜蜂還有分工，大家一起工作。蜜蜂對大自然很重要。"] }
+        }},
+        argumentative: { title: "議論文", def: "發表對某事物的看法和主張。包含論點、論據、論證。目標是說服他人。", keywords: ["我認為", "因為", "所以", "總而言之", "再者", "事實證明"], format: "提出觀點 -> 論據支持 (舉例、講道理) -> 總結呼應。", tips: "論點要明確，不要模稜兩可；論據要充足，例子要具代表性。", samples: {
+            p1: { low: ["要多吃蔬菜|我覺得小學生要多吃蔬菜。因為蔬菜有營養，可以幫我們長高。多吃蔬菜還不會生病。所以我每天都吃青菜。"], mid: ["準時交功課|我們應該準時交功課。這樣老師才能知道我們學得好不好。這也是負責任的表現。如果每個人都準時，班級會更好。"], high: ["愛護公物很重要|公園裡的設施是大家用的。如果我們弄壞了，別的小朋友就沒得玩了。愛護公物是公德心，我們應該做個好孩子。"] }
+        }}
+    };
+
+    let currentGenre = "";
+
+    function showGenre(genre) {
+        currentGenre = genre;
+        const data = genreData[genre];
+        
+        document.getElementById('home-view').style.display = 'none';
+        document.getElementById('genre-view').style.display = 'block';
+        document.getElementById('breadcrumb').style.display = 'block';
+        
+        document.getElementById('genre-title').innerText = data.title;
+        document.getElementById('current-genre-name').innerText = data.title.split(' ')[0];
+        document.getElementById('genre-def').innerText = data.def;
+        document.getElementById('genre-format').innerText = data.format;
+        document.getElementById('genre-tips').innerText = data.tips;
+
+        // 填充關鍵字
+        const kwContainer = document.getElementById('genre-keywords');
+        kwContainer.innerHTML = "";
+        data.keywords.forEach(word => {
+            const span = document.createElement('span');
+            span.className = 'keyword-tag';
+            span.innerText = word;
+            kwContainer.appendChild(span);
+        });
+        
+        updateSample();
+        window.scrollTo(0,0);
+    }
+
+    function showHome() {
+        document.getElementById('home-view').style.display = 'block';
+        document.getElementById('genre-view').style.display = 'none';
+        document.getElementById('breadcrumb').style.display = 'none';
+        window.scrollTo(0,0);
+    }
+
+    function updateSample() {
+        const level = document.getElementById('level-select').value;
+        const diff = document.getElementById('diff-select').value;
+        
+        const genreObj = genreData[currentGenre];
+        
+        // 檢查該年級是否有範文，若無則顯示佔位
+        if (!genreObj.samples[level] || !genreObj.samples[level][diff]) {
+            document.getElementById('sample-title').innerText = "範文準備中";
+            document.getElementById('sample-text').innerText = "此難度級別的範文正在編寫中，請選擇其他年級或難度。";
+            document.getElementById('word-count').innerText = "";
+            return;
+        }
+
+        const sampleList = genreObj.samples[level][diff];
+        // 隨機選擇一篇 (支持「重新生成」)
+        const randomIdx = Math.floor(Math.random() * sampleList.length);
+        const [title, text] = sampleList[randomIdx].split('|');
+        
+        document.getElementById('sample-title').innerText = title;
+        document.getElementById('sample-text').innerText = text;
+        document.getElementById('word-count').innerText = "當前文章字數：約 " + text.length + " 字";
+    }
+</script>
+
+</body>
+</html>
